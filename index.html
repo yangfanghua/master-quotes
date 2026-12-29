@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>佛堂法語錄 — 線上典藏翻頁書</title>
+  <!-- 引入 Google 思源宋體，營造莊嚴典雅的閱讀感 -->
+  <link href="https://googleapis.com" rel="stylesheet">
+  <!-- 引入 StPageFlip 翻書套件 -->
+  <script src="https://jsdelivr.net"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Serif TC', "標楷體", serif;
+      background-color: #e8e2d5; /* 溫潤的米灰色背景 */
+      color: #2c241b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* 頂部標題與搜尋列 */
+    header {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 15px;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      color: #5a3e28;
+      letter-spacing: 2px;
+    }
+
+    /* 搜尋區塊 */
+    .search-container {
+      position: relative;
+      width: 300px;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 10px 15px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1px solid #b8a99a;
+      border-radius: 20px;
+      background-color: #faf7f0;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    #searchInput:focus {
+      border-color: #7c583a;
+    }
+
+    /* 搜尋結果下拉選單 */
+    #searchResults {
+      position: absolute;
+      top: 45px;
+      left: 0;
+      width: 100%;
+      max-height: 300px;
+      overflow-y: auto;
+      background: #fffdf9;
+      border: 1px solid #c9bba9;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+      display: none;
+    }
+
+    .result-item {
+      padding: 10px 15px;
+      border-bottom: 1px solid #eee6d8;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .result-item:hover {
+      background-color: #f3ece0;
+    }
+
+    .result-title {
+      font-weight: bold;
+      color: #6b4423;
+      font-size: 0.95rem;
+    }
+
+    .result-snippet {
+      font-size: 0.85rem;
+      color: #665c52;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 書本容器 */
+    .book-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 10px 0;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    }
+
+    /* 每一頁的樣式（宣紙質感） */
+    .page {
+      background-color: #fbf8f1;
+      background-image: radial-gradient(#e6dec8 0.5px, transparent 0.5px);
+      background-size: 16px 16px;
+      padding: 40px 35px;
+      border: 1px solid #dcd3c1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* 封面樣式 */
+    .page.cover {
+      background: linear-gradient(135deg, #6e472b 0%, #4a2e1b 100%);
+      color: #f4e8d1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      border: 2px solid #3b2313;
+    }
+
+    .cover-border {
+      border: 2px solid #d4b483;
+      padding: 40px 25px;
+      width: 85%;
+      height: 85%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .cover h2 {
+      font-size: 2.2rem;
+      letter-spacing: 6px;
+      margin-bottom: 20px;
+      writing-mode: vertical-rl; /* 傳統直排書名 */
+      text-orientation: upright;
+      height: 240px;
+    }
+
+    .cover p {
+      font-size: 1rem;
+      color: #d4b483;
+      letter-spacing: 2px;
+    }
+
+    /* 內頁文字排版 */
+    .page-header {
+      font-size: 0.85rem;
+      color: #8c7b6b;
+      border-bottom: 1px solid #e0d6c3;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .page-title {
+      font-size: 1.35rem;
+      color: #5a3e28;
+      margin-bottom: 18px;
+      font-weight: bold;
+    }
+
+    .page-content {
+      font-size: 1.1rem;
+      line-height: 2;
+      color: #332b22;
+      text-align: justify;
+      white-space: pre-line; /* 保留換行符號 */
+      flex-grow: 1;
+    }
+
+    .page-footer {
+      text-align: center;
+      font-size: 0.9rem;
+      color: #8c7b6b;
+      margin-top: 15px;
+    }
+
+    /* 底部操作按鈕 */
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    button {
+      padding: 8px 18px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background-color: #6e472b;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background-color: #52331d;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: #6e6256;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📖 佛堂法語典藏</h1>
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="輸入關鍵字搜尋法語...">
+      <div id="searchResults"></div>
+    </div>
+  </header>
+
+  <!-- 書本主體容器 -->
+  <div class="book-wrapper">
+    <div id="book">
+      <!-- 封面（第 0 頁） -->
+      <div class="page cover" data-density="hard">
+        <div class="cover-border">
+          <h2>導師慈語錄</h2>
+          <p>點擊或拖曳頁角翻閱</p>
+        </div>
+      </div>
+
+      <!-- 內頁會由下方的 JavaScript 自動從資料生成 -->
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="prevBtn">◀ 上一頁</button>
+    <span class="hint">提示：可用滑鼠按住書頁邊角拖曳翻頁</span>
+    <button id="nextBtn">下一頁 ▶</button>
+  </div>
+
+  <script>
+    // ==========================================
+    // 【資料區】未來只要在這裡新增或修改導師的文字即可！
+    // ==========================================
+    const bookData = [
+      {
+        title: "第一篇：靜心與覺照",
+        content: "心如止水，方能映照萬物之真。\n\n日常修行不在深山古剎，而在於每一個起心動念的覺察。遇到順境不生貪愛，遇到逆境不生瞋恚，保持一顆平常心，便是最大的福報。"
+      },
+      {
+        title: "第二篇：慈悲與包容",
+        content: "慈悲不是口號，而是設身處地為人著想的溫柔。\n\n當我們學會放下成見，用寬廣的心去接納他人的不圓滿時，自己的內心也同時獲得了真正的自在與解脫。"
+      },
+      {
+        title: "第三篇：感恩的力量",
+        content: "常懷感恩之心，世間處處皆是淨土。\n\n感謝順境給予我們滋養，更要感謝逆境磨練我們的心志。每一份因緣的聚合，都是成就我們智慧的階梯。"
+      },
+      {
+        title: "第四篇：行善與積德",
+        content: "勿以善小而不為。\n\n一句溫暖的問候、一個真誠的微笑、一次無私的伸出援手，都能在無形中化解戾氣，為自己與他人種下光明的種子。"
+      },
+      {
+        title: "第五篇：放下執著",
+        content: "手裡抓得越緊，能擁有的就越少。\n\n世事無常，萬物皆是因緣和合而生。懂得適時放手，不是消極逃避，而是看清真相後的智慧抉擇。"
+      },
+      {
+        title: "第六篇：精進不懈",
+        content: "修行如逆水行舟，不進則退。\n\n每日給自己留一段獨處靜坐的時間，沉澱紛擾的思緒，傾聽內在最純淨的聲音，日積月累，自見功夫。"
+      }
+    ];
+
+    // ==========================================
+    // 【程式邏輯區】自動生成書頁、翻頁特效與搜尋功能
+    // ==========================================
+    const bookElement = document.getElementById('book');
+
+    // 1. 將資料動態寫入書頁
+    bookData.forEach((item, index) => {
+      const pageDiv = document.createElement('div');
+      pageDiv.className = 'page';
+      pageDiv.innerHTML = `
+        <div>
+          <div class="page-header">
+            <span>導師法語錄</span>
+            <span>第 ${index + 1} 篇</span>
+          </div>
+          <div class="page-title">${item.title}</div>
+          <div class="page-content">${item.content}</div>
+        </div>
+        <div class="page-footer">- ${index + 1} -</div>
+      `;
+      bookElement.appendChild(pageDiv);
+    });
+
+    // 加上封底
+    const backCover = document.createElement('div');
+    backCover.className = 'page cover';
+    backCover.setAttribute('data-density', 'hard');
+    backCover.innerHTML = `
+      <div class="cover-border">
+        <p style="font-size: 1.3rem; margin-bottom: 15px;">圓滿</p>
+        <p>願法喜充滿　吉祥如意</p>
+      </div>
+    `;
+    bookElement.appendChild(backCover);
+
+    // 2. 初始化 StPageFlip 翻書套件
+    const pageFlip = new St.PageFlip(bookElement, {
+      width: 420,          // 單頁寬度
+      height: 580,         // 單頁高度
+      size: "stretch",
+      minWidth: 300,
+      maxWidth: 500,
+      minHeight: 420,
+      maxHeight: 680,
+      maxShadowOpacity: 0.5, // 翻頁陰影深淺
+      showCover: true,       // 顯示獨立硬殼封面
+      mobileScrollSupport: false
+    });
+
+    pageFlip.loadFromHTML(document.querySelectorAll('.page'));
+
+    // 綁定上下頁按鈕
+    document.getElementById('prevBtn').addEventListener('click', () => pageFlip.flipPrev());
+    document.getElementById('nextBtn').addEventListener('click', () => pageFlip.flipNext());
+
+    // 3. 關鍵字搜尋功能
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+
+    searchInput.addEventListener('input', function() {
+      const keyword = this.value.trim();
+      searchResults.innerHTML = '';
+
+      if (!keyword) {
+        searchResults.style.display = 'none';
+        return;
+      }
+
+      // 搜尋標題或內文包含關鍵字的項目
+      const matches = bookData
+        .map((item, idx) => ({ ...item, pageIndex: idx + 1 })) // +1 是因為第 0 頁是封面
+        .filter(item => item.title.includes(keyword) || item.content.includes(keyword));
+
+      if (matches.length === 0) {
+        searchResults.innerHTML = '<div class="result-item" style="color:#888; cursor:default;">找不到相符的法語內容</div>';
+      } else {
+        matches.forEach(match => {
+          const div = document.createElement('div');
+          div.className = 'result-item';
+          div.innerHTML = `
+            <div class="result-title">${match.title}（第 ${match.pageIndex} 頁）</div>
+            <div class="result-snippet">${match.content.replace(/\n/g, ' ')}</div>
+          `;
+          // 點擊搜尋結果，自動翻轉到該頁
+          div.addEventListener('click', () => {
+            pageFlip.flip(match.pageIndex);
+            searchResults.style.display = 'none';
+            searchInput.value = '';
+          });
+          searchResults.appendChild(div);
+        });
+      }
+
+      searchResults.style.display = 'block';
+    });
+
+    // 點擊畫面其他地方時關閉搜尋選單
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-container')) {
+        searchResults.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
