@@ -24,11 +24,11 @@
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
-      padding: 16px 20px;
+      padding: 18px 20px;
       overflow-x: hidden;
     }
 
-    /* 頂部標題與全域搜尋列（書架與閱讀模式共用） */
+    /* 頂部標題與全域搜尋列（在外面書架與裡面翻書時皆可使用） */
     header {
       width: 100%;
       max-width: 780px;
@@ -36,7 +36,7 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       gap: 12px;
       position: relative;
       z-index: 100;
@@ -50,7 +50,7 @@
     }
 
     h1 {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       color: #5a3e28;
       letter-spacing: 2px;
     }
@@ -63,12 +63,12 @@
     /* 搜尋區塊 */
     .search-container {
       position: relative;
-      width: 280px;
+      width: 290px;
     }
 
     #searchInput {
       width: 100%;
-      padding: 8px 15px;
+      padding: 9px 16px;
       font-size: 0.95rem;
       font-family: inherit;
       border: 1px solid #b8a99a;
@@ -86,7 +86,7 @@
     /* 搜尋結果下拉選單 */
     #searchResults {
       position: absolute;
-      top: 42px;
+      top: 44px;
       left: 0;
       width: 100%;
       max-height: 320px;
@@ -115,7 +115,7 @@
       font-size: 0.75rem;
       background-color: #6e472b;
       color: #f4e8d1;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 4px;
       margin-bottom: 4px;
     }
@@ -136,103 +136,102 @@
     }
 
     /* =========================================
-       畫面一：外部書架列表（一開始進入的畫面）
+       畫面一：初始書架畫面（五本書總覽）
        ========================================= */
     #shelfView {
       width: 100%;
       max-width: 780px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      border-radius: 4px;
+      overflow: hidden;
     }
 
-    /* 頂部典藏總封面橫幅 */
+    /* 頂部深棕封面橫幅 */
     .shelf-banner {
       background: linear-gradient(135deg, #6e472b 0%, #4a2e1b 100%);
       color: #f4e8d1;
-      padding: 26px 24px;
-      border-radius: 8px;
+      padding: 36px 24px;
       text-align: center;
-      border: 2px solid #3b2313;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      border-bottom: 2px solid #3b2313;
     }
 
     .shelf-banner h2 {
-      font-size: 1.75rem;
-      letter-spacing: 5px;
-      margin-bottom: 8px;
+      font-size: 1.9rem;
+      letter-spacing: 6px;
+      margin-bottom: 10px;
       color: #f4e8d1;
     }
 
     .shelf-banner p {
       color: #d4b483;
       font-size: 0.92rem;
-      letter-spacing: 1.5px;
+      letter-spacing: 2px;
     }
 
-    /* 書籍卡片（第一本、第二本...） */
-    .book-card {
+    /* 五本書垂直紙張列表（點擊進入翻書模式） */
+    .book-sheet {
       background-color: #fbf8f1;
       background-image: radial-gradient(#e6dec8 0.5px, transparent 0.5px);
       background-size: 16px 16px;
-      border: 1px solid #d5c9b4;
-      border-left: 7px solid #6e472b;
-      border-radius: 6px;
-      padding: 18px 24px;
+      padding: 26px 34px;
+      border-bottom: 1px solid #dcd3c1;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+      transition: background-color 0.2s, padding-left 0.2s;
+    }
+
+    .book-sheet:last-child {
+      border-bottom: none;
+    }
+
+    .book-sheet:hover {
+      background-color: #f5efe2;
+      padding-left: 40px;
+    }
+
+    .book-sheet-header {
+      font-size: 0.82rem;
+      color: #8c7b6b;
+      border-bottom: 1px solid #e6dcc8;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .book-sheet-title {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: #5a3e28;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 18px;
     }
 
-    .book-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(90, 62, 40, 0.16);
-      border-color: #8c6239;
+    .enter-hint {
+      font-size: 0.85rem;
+      font-weight: normal;
+      color: #8c6239;
+      background-color: #efe6d5;
+      padding: 4px 12px;
+      border-radius: 14px;
     }
 
-    .book-card-info {
-      flex: 1;
-    }
-
-    .book-card-meta {
-      font-size: 0.82rem;
-      color: #8c7b6b;
-      margin-bottom: 5px;
-    }
-
-    .book-card-title {
-      font-size: 1.3rem;
-      font-weight: bold;
-      color: #5a3e28;
-      margin-bottom: 6px;
-    }
-
-    .book-card-desc {
-      font-size: 0.95rem;
-      color: #4a4035;
-      line-height: 1.6;
-    }
-
-    .book-card-action {
+    .book-sheet:hover .enter-hint {
       background-color: #6e472b;
       color: #f4e8d1;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      white-space: nowrap;
-      transition: background 0.2s;
     }
 
-    .book-card:hover .book-card-action {
-      background-color: #4a2e1b;
+    .book-sheet-desc {
+      font-size: 1rem;
+      color: #332b22;
+      line-height: 1.85;
     }
 
     /* =========================================
-       畫面二：立體翻書閱讀模式（點選書籍後呈現）
+       畫面二：立體翻書閱讀模式（點入書籍後呈現）
        ========================================= */
     #readerView {
       width: 100%;
@@ -261,9 +260,6 @@
       font-size: 0.88rem;
       font-family: inherit;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 5px;
     }
 
     .back-btn:hover {
@@ -276,7 +272,7 @@
       font-size: 1rem;
     }
 
-    /* 控制書本外框上限，避免畫面過滿 */
+    /* 控制書本外框上限，避免畫面跑得太滿 */
     .book-wrapper {
       width: 100%;
       max-width: 680px;
@@ -403,49 +399,48 @@
     }
 
     @media (max-width: 600px) {
-      .book-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
       .search-container {
         width: 100%;
+      }
+      .book-sheet {
+        padding: 20px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- 頂部導覽與全域搜尋框（無論在書架或書本內都可使用） -->
+  <!-- 頂部導覽與全域搜尋框（未點進去跟點入書內都可使用） -->
   <header>
     <div class="brand-title" onclick="showShelf()" title="點擊返回書籍總覽">
       <h1>📖 修緣心性</h1>
       <span class="brand-sub">修緣心性弘法學會</span>
     </div>
     <div class="search-container">
-      <input type="text" id="searchInput" placeholder="搜尋全館法語關鍵字...">
+      <input type="text" id="searchInput" placeholder="輸入關鍵字搜尋法語...">
       <div id="searchResults"></div>
     </div>
   </header>
 
   <!-- ==========================================
-       畫面一：外部書架列表（一開始進入的預設畫面）
+       畫面一：初始畫面（五本書總覽，點擊任一本進入翻書）
        ========================================== -->
   <main id="shelfView">
     <div class="shelf-banner">
       <h2>修緣心性・導師慈語錄</h2>
-      <p>修緣心性弘法學會 典藏 — 請點選下方書籍開始翻閱，或於右上方輸入關鍵字搜尋</p>
+      <p>修緣心性弘法學會 典藏 — 點擊任一典籍進入翻閱</p>
     </div>
 
-    <!-- 書籍卡片清單會由下方 JS 自動生成 -->
-    <div id="bookListContainer" style="display: flex; flex-direction: column; gap: 14px;"></div>
+    <!-- 五本書清單由下方 JS 自動生成 -->
+    <div id="bookListContainer"></div>
   </main>
 
   <!-- ==========================================
-       畫面二：立體翻書閱讀模式（點選書籍後進入）
+       畫面二：立體翻書閱讀模式（點入書籍後呈現）
        ========================================== -->
   <section id="readerView">
     <div class="reader-topbar">
-      <button class="back-btn" onclick="showShelf()">◀ 返回書籍列表</button>
+      <button class="back-btn" onclick="showShelf()">◀ 返回書籍總覽</button>
       <span class="current-book-label" id="currentBookLabel"></span>
     </div>
 
@@ -462,13 +457,13 @@
 
   <script>
     // ========================================================
-    // 【資料區】未來只要在這裡新增「書籍」或增加該本書的「頁面」即可！
+    // 【資料區】五本書的目錄與內頁法語（可直接修改或增加頁數）
     // ========================================================
     const libraryData = [
       {
         bookTitle: "第一本：心性泉源",
         coverTitle: "心性泉源",
-        summary: "心如止水，方能映照萬物之真。收錄導師關於日常覺察、靜心修持與找回本心之慈語。",
+        summary: "心如止水，方能映照萬物之真。日常修行不在深山古剎，而在於每一個起心動念的覺察與回歸本心。",
         pages: [
           {
             title: "第一篇：靜心與覺照",
@@ -477,17 +472,13 @@
           {
             title: "第二篇：回歸本心",
             content: "人之所以煩惱，往往是因為向外攀緣太多，而向內觀照太少。\n\n當我們願意靜下心來傾聽內在的聲音，便會發現清淨的智慧原本具足，從未離開過我們。"
-          },
-          {
-            title: "第三篇：慈悲與包容",
-            content: "慈悲不是口號，而是設身處地為人著想的溫柔。\n\n當我們學會放下成見，用寬廣的心去接納他人的不圓滿時，自己的內心也同時獲得了真正的自在與解脫。"
           }
         ]
       },
       {
         bookTitle: "第二本：末後修行",
         coverTitle: "末後修行",
-        summary: "世事無常，唯有真功實善方能安身立命。指引同修在紛擾時代中精進不懈、行善積德的修行方針。",
+        summary: "修行如逆水行舟，不進則退。末後時期更要珍惜每一次共修與學習的因緣，真功實善安身立命。",
         pages: [
           {
             title: "第一篇：把握當下因緣",
@@ -496,17 +487,28 @@
           {
             title: "第二篇：行善與積德",
             content: "勿以善小而不為。\n\n一句溫暖的問候、一個真誠的微笑、一次無私的伸出援手，都能在無形中化解戾氣，為自己與他人種下光明的種子。"
-          },
-          {
-            title: "第三篇：放下執著",
-            content: "手裡抓得越緊，能擁有的就越少。\n\n世事無常，萬物皆是因緣和合而生。懂得適時放手，不是消極逃避，而是看清真相後的智慧抉擇。"
           }
         ]
       },
       {
-        bookTitle: "第三本：感恩與圓滿",
-        coverTitle: "感恩圓滿",
-        summary: "常懷感恩之心，世間處處皆是淨土。學習在逆境中轉念，成就圓滿的人生智慧。",
+        bookTitle: "第三本：慈悲與包容",
+        coverTitle: "慈悲包容",
+        summary: "慈悲不是口號，而是設身處地為人著想的溫柔。學會放下成見，用寬廣的心接納萬物。",
+        pages: [
+          {
+            title: "第一篇：寬廣的胸懷",
+            content: "慈悲不是口號，而是設身處地為人著想的溫柔。\n\n當我們學會放下成見，用寬廣的心去接納他人的不圓滿時，自己的內心也同時獲得了真正的自在與解脫。"
+          },
+          {
+            title: "第二篇：柔和善順",
+            content: "水唯能下方成海，山不矜高自及天。\n\n待人處事多一分謙卑與體諒，少一分計較與執著，處處皆能結下善緣。"
+          }
+        ]
+      },
+      {
+        bookTitle: "第四本：感恩與轉念",
+        coverTitle: "感恩轉念",
+        summary: "常懷感恩之心，世間處處皆是淨土。感謝順境給予滋養，更感謝逆境磨練心志。",
         pages: [
           {
             title: "第一篇：感恩的力量",
@@ -517,11 +519,26 @@
             content: "境隨心轉，則悅；心隨境轉，則煩。\n\n遇到考驗時，試著換一個角度看待，每一次的磨合都是讓我們心胸更加寬廣的契機。"
           }
         ]
+      },
+      {
+        bookTitle: "第五本：放下與自在",
+        coverTitle: "放下自在",
+        summary: "手裡抓得越緊，能擁有的就越少。看清因緣和合的真相，方能獲得真正的清淨自在。",
+        pages: [
+          {
+            title: "第一篇：放下執著",
+            content: "手裡抓得越緊，能擁有的就越少。\n\n世事無常，萬物皆是因緣和合而生。懂得適時放手，不是消極逃避，而是看清真相後的智慧抉擇。"
+          },
+          {
+            title: "第二篇：清淨自在",
+            content: "心無掛礙，無掛礙故，無有恐怖。\n\n把每一天都當作修心煉性的道場，腳踏實地，隨緣盡份，自然法喜充滿。"
+          }
+        ]
       }
     ];
 
     // ========================================================
-    // 【程式邏輯區】書架生成、書籍切換、翻頁特效與跨書搜尋
+    // 【程式邏輯區】初始書架生成、書籍切換、翻頁特效與跨書搜尋
     // ========================================================
     const shelfView = document.getElementById('shelfView');
     const readerView = document.getElementById('readerView');
@@ -532,26 +549,29 @@
     let pageFlipInstance = null;
     let currentBookIndex = -1;
 
-    // 1. 初始化外部書架列表
+    // 1. 產生初始書架列表（五本書）
     function renderShelf() {
       bookListContainer.innerHTML = '';
       libraryData.forEach((book, index) => {
-        const card = document.createElement('div');
-        card.className = 'book-card';
-        card.innerHTML = `
-          <div class="book-card-info">
-            <div class="book-card-meta">修緣心性典藏・共 ${book.pages.length} 篇</div>
-            <div class="book-card-title">${book.bookTitle}</div>
-            <div class="book-card-desc">${book.summary}</div>
+        const sheet = document.createElement('div');
+        sheet.className = 'book-sheet';
+        sheet.innerHTML = `
+          <div class="book-sheet-header">
+            <span>修緣心性弘法學會・法語典藏</span>
+            <span>第 ${index + 1} 冊（共 ${book.pages.length} 篇）</span>
           </div>
-          <div class="book-card-action">翻閱此書 ▶</div>
+          <div class="book-sheet-title">
+            <span>${book.bookTitle}</span>
+            <span class="enter-hint">點擊翻閱此書 ▶</span>
+          </div>
+          <div class="book-sheet-desc">${book.summary}</div>
         `;
-        card.addEventListener('click', () => openBook(index, 0));
-        bookListContainer.appendChild(card);
+        sheet.addEventListener('click', () => openBook(index, 0));
+        bookListContainer.appendChild(sheet);
       });
     }
 
-    // 2. 返回外部書架畫面
+    // 2. 返回初始書架畫面
     function showShelf() {
       readerView.style.display = 'none';
       shelfView.style.display = 'flex';
@@ -563,7 +583,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 3. 開啟指定書籍並進入立體翻書模式
+    // 3. 點進某本書，啟動 StPageFlip 立體翻頁效果
     function openBook(bookIndex, targetPage = 0) {
       const bookData = libraryData[bookIndex];
       if (!bookData) return;
@@ -623,7 +643,7 @@
       `;
       bookElement.appendChild(backCover);
 
-      // 初始化 StPageFlip（調整為精緻適中尺寸，單頁 340x460）
+      // 初始化 StPageFlip（保持適中尺寸 340x460，避免畫面過滿）
       pageFlipInstance = new St.PageFlip(bookElement, {
         width: 340,
         height: 460,
@@ -654,7 +674,7 @@
       if (pageFlipInstance) pageFlipInstance.flipNext();
     });
 
-    // 4. 全館跨書關鍵字搜尋功能
+    // 4. 全館跨書關鍵字搜尋功能（在書架與書本內皆可使用）
     const searchInput = document.getElementById('searchInput');
     const searchResults = document.getElementById('searchResults');
 
